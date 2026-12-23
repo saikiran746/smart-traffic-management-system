@@ -8,7 +8,7 @@ Last updated: 2026-12-23
 |---|---|---|
 | Deployment hardening (env config, CORS, root `/health`, Dockerfile, ignore rules) | **COMPLETED** | `PORT` fallback, `0.0.0.0` platform binding, single-origin validation, root `GET /health`, non-root Linux Dockerfile, `.gitignore`/`.dockerignore`, Render and Vercel configs added. |
 | Local verification — Windows + Linux | **COMPLETED** | Backend 45 Catch2 cases / 5,448 assertions pass on Windows and Ubuntu 24.04; frontend 11/11 Vitest tests and production build pass; 115-check HTTP smoke and 16-check Linux production-config smoke pass. |
-| GitHub publication to `saikiran746/smart-traffic-management-system` (`main`) | **PENDING — commit/push in progress** | Repository remote is public and was empty (`size: 0`); local source was not a Git repository before this work. This row is updated after push (see Verification log below). |
+| GitHub publication to `saikiran746/smart-traffic-management-system` (`main`) | **COMPLETED** | Initial release commit `cac0915950469d0b34f63f3e5d27ad38170b34de` pushed to public `main` without force; verified with `git ls-remote` and the GitHub API (branch, commit, root files). A documentation status commit follows. |
 | Render backend deployment | **BLOCKED — user authentication required** | `backend/Dockerfile` and `render.yaml` are ready. No authenticated Render session, Render CLI, or `RENDER_API_KEY` is available on this machine; deployment requires the Render Dashboard sign-in. No live backend URL exists yet. |
 | Vercel frontend deployment | **BLOCKED — user authentication required** | `frontend/vercel.json` and local production build are ready. `vercel` CLI is installed but has no login session/`VERCEL_TOKEN`; deployment requires Vercel sign-in. No live frontend URL exists yet. |
 | Production end-to-end verification | **BLOCKED — depends on live deployments** | Cannot test Render/Vercel production until the two dashboard deployments exist. Local Windows and Linux verification passed; no production success is claimed. |
@@ -20,7 +20,7 @@ Last updated: 2026-12-23
 
 | Resource | URL | Verified |
 |---|---|---|
-| GitHub repository | `https://github.com/saikiran746/smart-traffic-management-system` (`main`) | Pending push; see verification log below |
+| GitHub repository | `https://github.com/saikiran746/smart-traffic-management-system` (`main`) | Yes — initial release commit `cac0915950469d0b34f63f3e5d27ad38170b34de` visible via GitHub API and `git ls-remote` |
 | Render backend | Not available — deployment blocked on Render sign-in | No |
 | Vercel frontend | Not available — deployment blocked on Vercel sign-in | No |
 
@@ -149,8 +149,11 @@ python3 linux_smoke.py
 ## GitHub publication verification log
 
 - Before commit: target repository was public, default branch `main`, empty (`size: 0`, no branches returned by GitHub API).
-- Git identity: `MANGALI SAI KIRAN <saikiran102006@gmail.com>`; credential helper `manager` has GitHub credentials available.
-- Publication: **PENDING** — commit and push are performed only after staging review; replace this line with the verified commit SHA after push.
+- Git identity: `MANGALI SAI KIRAN <saikiran102006@gmail.com>`; credential helper `manager` supplied stored GitHub credentials (no credentials were written to the repository).
+- Staging review: 126 files staged; no `.env`, databases, binaries, `node_modules`, `dist`, or build directories staged; high-signal secret pattern scan found no matches; `render*.yaml` parsed with PyYAML and `frontend/vercel.json` parsed as JSON.
+- Commit and push: `git commit -m "Initial release: Smart Traffic Management System"` created `cac0915950469d0b34f63f3e5d27ad38170b34de`; `git push -u origin main` succeeded as a normal fast-forward creation of `main` (no force).
+- Remote verification: `git ls-remote origin refs/heads/main` returned `cac0915950469d0b34f63f3e5d27ad38170b34de`; GitHub API reported the repository public with default branch `main`, commit message `Initial release: Smart Traffic Management System`, author `MANGALI SAI KIRAN`, and root entries including `backend`, `frontend`, `database`, `render.yaml`, `render.persistent.yaml`, and `DEPLOYMENT_GUIDE.md`.
+- Follow-up: this status-file update is committed and pushed as a separate documentation commit; remote `main` will then point at that documentation commit.
 
 ## Required manual actions
 
@@ -184,8 +187,7 @@ python3 linux_smoke.py
 
 ## Next actions
 
-1. Commit and push `main` to GitHub; update the GitHub publication row/log with the remote commit SHA.
-2. Complete the Vercel and Render dashboard actions; set `STMS_FRONTEND_ORIGIN` and `VITE_API_BASE_URL`, redeploy frontend, and verify production end to end.
-3. Record verified live URLs in this file and in the README only after checks pass.
-4. If durable data is required, authorize and configure a paid Render instance with a persistent disk.
-5. Optional follow-up: plan a tested major-version upgrade of frontend build/test/router dependencies to clear `npm audit` findings.
+1. Complete the Vercel and Render dashboard actions; set `STMS_FRONTEND_ORIGIN` and `VITE_API_BASE_URL`, redeploy frontend, and verify production end to end.
+2. Record verified live URLs in this file and in the README only after checks pass.
+3. If durable data is required, authorize and configure a paid Render instance with a persistent disk.
+4. Optional follow-up: plan a tested major-version upgrade of frontend build/test/router dependencies to clear `npm audit` findings.
