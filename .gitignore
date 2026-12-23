@@ -1,0 +1,57 @@
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+.env.local
+.env.production
+.env.development
+*.pem
+*.key
+
+# Build outputs and generated artifacts
+build/
+backend/build/
+backend/build_cmake/
+backend/build_ninja/
+dist/
+frontend/dist/
+frontend/.vite/
+coverage/
+*.obj
+*.o
+*.a
+*.lib
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.tsbuildinfo
+
+# Local SQLite database and journals (schema/seed live in database/)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Node
+node_modules/
+frontend/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Logs, debug files and deployment caches
+*.log
+debug/
+.vercel/
+.cache/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

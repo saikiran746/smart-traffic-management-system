@@ -1,0 +1,24 @@
+# Keep the Docker build context limited to backend sources and runtime assets.
+.git
+.gitignore
+.env
+.env.*
+frontend
+node_modules
+**/node_modules
+backend/build
+backend/build_cmake
+backend/build_ninja
+**/__pycache__
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite3
+**/*.exe
+**/*.dll
+**/*.pdb
+**/*.log
+data
+docs
+*.md
+!README.md

@@ -1,0 +1,17 @@
+flowchart TB
+  User[Student / Demonstrator] --> UI[React + TypeScript]
+  UI -->|REST JSON| API[C++ HTTP API]
+  API --> App[Application Services]
+  App --> SimMgr[Simulation Manager]
+  SimMgr --> Engine[Traffic Simulation Engine]
+  Engine --> Net[Network / Vehicle / Signal Model]
+  Engine --> Strategies[Signal Strategy Interface]
+  Strategies --> Fixed[Fixed-Time]
+  Strategies --> Adaptive[Adaptive]
+  Strategies --> Priority[Emergency-Priority]
+  Engine --> ADS[Custom ADS Library]
+  App --> Lab[ADS Lab Service]
+  App --> Repos[Repository Layer]
+  Repos --> DB[(SQLite)]
+  Engine --> Trace[Events and Execution Trace]
+  Trace --> Repos

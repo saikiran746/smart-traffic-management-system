@@ -1,0 +1,27 @@
+# Render Blueprint (free-plan safe; no paid resources or disks are created).
+#
+# SQLite lives at /var/data/stms.db. On Render's free plan the filesystem is
+# EPHEMERAL: data is lost on every deploy, restart or spin-down/redeploy.
+# Persistent storage requires a paid Render disk; see render.persistent.yaml
+# and DEPLOYMENT_GUIDE.md. Do not enable paid resources without authorization.
+services:
+  - type: web
+    name: stms-backend
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: STMS_API_HOST
+        value: 0.0.0.0
+      - key: STMS_DATABASE_PATH
+        value: /var/data/stms.db
+      # Set this to the exact production Vercel origin, e.g.
+      # https://your-project.vercel.app (no trailing slash, no wildcard).
+      - key: STMS_FRONTEND_ORIGIN
+        sync: false

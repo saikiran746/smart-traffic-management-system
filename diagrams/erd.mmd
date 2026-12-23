@@ -1,0 +1,84 @@
+erDiagram
+  NETWORK_SCENARIOS ||--o{ INTERSECTIONS : contains
+  NETWORK_SCENARIOS ||--o{ ROADS : defines
+  NETWORK_SCENARIOS ||--o{ SIMULATION_RUNS : runs
+  INTERSECTIONS ||--o{ SIGNAL_PHASES : has
+  INTERSECTIONS ||--o{ ROADS : origin_or_destination
+  SIMULATION_RUNS ||--o{ SIMULATED_VEHICLES : creates
+  SIMULATION_RUNS ||--o{ VEHICLE_EVENTS : records
+  SIMULATION_RUNS ||--o{ SIGNAL_EVENTS : records
+  SIMULATION_RUNS ||--o{ TRAFFIC_SNAPSHOTS : captures
+  SIMULATION_RUNS ||--o{ SIMULATION_CHECKPOINTS : checkpoints
+  SIMULATED_VEHICLES ||--o{ VEHICLE_EVENTS : generates
+  INTERSECTIONS ||--o{ SIGNAL_EVENTS : receives
+  INTERSECTIONS ||--o{ TRAFFIC_SNAPSHOTS : measured_at
+
+  NETWORK_SCENARIOS {
+    int id PK
+    string name
+    string description
+    bool is_default
+  }
+  INTERSECTIONS {
+    int id PK
+    int scenario_id FK
+    string code
+    string name
+    float x_coord
+    float y_coord
+  }
+  ROADS {
+    int id PK
+    int scenario_id FK
+    int from_intersection_id FK
+    int to_intersection_id FK
+    int lane_count
+  }
+  SIGNAL_PHASES {
+    int id PK
+    int intersection_id FK
+    int phase_order
+    string movement_group_json
+  }
+  SIMULATION_RUNS {
+    string id PK
+    int scenario_id FK
+    string strategy
+    string status
+    int random_seed
+  }
+  SIMULATED_VEHICLES {
+    int id PK
+    string run_id FK
+    string vehicle_code
+    string vehicle_type
+    string status
+  }
+  VEHICLE_EVENTS {
+    int event_id PK
+    string run_id FK
+    int simulated_vehicle_id FK
+    int intersection_id FK
+    string event_type
+    int sim_time_ms
+  }
+  SIGNAL_EVENTS {
+    int event_id PK
+    string run_id FK
+    int intersection_id FK
+    string current_state
+    int sim_time_ms
+  }
+  TRAFFIC_SNAPSHOTS {
+    int snapshot_id PK
+    string run_id FK
+    int intersection_id FK
+    int sim_time_ms
+    float congestion_score
+  }
+  SIMULATION_CHECKPOINTS {
+    int checkpoint_id PK
+    string run_id FK
+    int tick_number
+    string engine_state_json
+  }
